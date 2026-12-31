@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaqList, GetStarted, RuledList } from "@/app/components/blocks";
+import { FaqList, GetStarted } from "@/app/components/blocks";
 import { ComplaintTable, InvestorCharter, RegulatoryDisclosures } from "@/app/components/compliance";
 import PrincipleList from "@/app/components/principle-list";
 import ContactForm from "@/app/contact-form";
@@ -12,6 +12,7 @@ import niche from "./images/arch-niche.jpg";
 import ring from "./images/arch-ring.jpg";
 import stack from "./images/arch-stack.jpg";
 import heroArches from "./images/hero-arches.jpg";
+import marketChart from "./images/market-chart.jpg";
 
 const whatWeDo = [
   {
@@ -34,6 +35,15 @@ const whatWeDo = [
     text: "We Analyse the Stock/Fund; Client Gets Advice That Is Reasoned and Explained.",
     image: ring,
   },
+];
+
+// One icon per reason, in the same order as the content.
+const reasonIcons = [
+  <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
+  <><path d="M4 7h8M18 7h2M4 17h2M12 17h8" /><circle cx="15" cy="7" r="3" /><circle cx="9" cy="17" r="3" /></>,
+  <><circle cx="12" cy="7.5" r="4" /><path d="M4 21v-1a8 8 0 0 1 16 0v1" /></>,
+  <><path d="m6 18 12-12" /><circle cx="7.5" cy="7.5" r="3" /><circle cx="16.5" cy="16.5" r="3" /></>,
+  <><path d="M14 3H5v18h14V8zM14 3v5h5" /><path d="M8.5 12h7M8.5 16.5c1.5-2 2.5-2 3 0s1.5 1 3.5-.5" /></>,
 ];
 
 const promise =
@@ -123,12 +133,23 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="wrap aside-layout">
-          <div>
+        <div className="wrap reasons">
+          <div className="reasons-arch">
             <h2>Why prefer us?</h2>
-            <GetStarted className="button button-purple" />
+            <GetStarted />
+            <Image alt="" sizes="(max-width: 1100px) 480px, 440px" src={marketChart} />
           </div>
-          <RuledList items={reasons} />
+          <ul>
+            {reasons.map(({ title, text }, index) => (
+              <li key={title}>
+                <svg aria-hidden="true" viewBox="0 0 24 24">{reasonIcons[index]}</svg>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
