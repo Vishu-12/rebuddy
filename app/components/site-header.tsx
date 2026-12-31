@@ -1,95 +1,111 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { firm } from "@/app/content";
 import logo from "../logosebi.png";
 
 const navigation = [
-  { label: "Home", href: "/#home" },
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Fees", href: "/fees" },
   { label: "Our Team", href: "/our-team" },
   { label: "How it Works", href: "/how-it-works" },
-  { label: "Investor Charter", href: "/#investor-charter" },
-  { label: "Complaint Table", href: "/#complaint-table" },
+  { label: "Investor Charter", href: "/investor-charter" },
+  { label: "Complaint Table", href: "/complaint-table" },
 ];
 
-type SiteHeaderProps = {
-  activePage?: "Our Team" | "Subscribe Now" | "Contact Us" | "Fees" | "How it Works" | "Services";
-};
+const disclosures = [
+  { label: "Registration Details", href: "/regulatory-disclosures#registration-details" },
+  { label: "MITC", href: "/regulatory-disclosures#mitc" },
+  { label: "Grievance Redressal", href: "/regulatory-disclosures#grievance-redressal" },
+];
 
-export default function SiteHeader({ activePage }: SiteHeaderProps) {
+export default function SiteHeader() {
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const current = (href: string) => (pathname === href ? "page" : undefined);
+
+  useEffect(() => {
+    const closeMenus = () =>
+      headerRef.current
+        ?.querySelectorAll("details[open]")
+        .forEach((menu) => menu.removeAttribute("open"));
+
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element;
+      // Close after choosing a link, or when clicking outside an open menu.
+      if (target.closest("a") || !target.closest(".site-header details")) closeMenus();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenus();
+    };
+
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
   return (
-    <header className="site-header">
-      <div className="header-top page-width">
-        <Link aria-label="HC JAIN EQUITY ADVISORY home" className="brand" href="/">
-          <Image alt="" className="brand-logo" height={44} priority src={logo} width={44} />
-          <span className="brand-name">HC JAIN EQUITY ADVISORY</span>
+    <header className="site-header" ref={headerRef}>
+      <div className="wrap header-top">
+        <Link className="brand" href="/">
+          <Image alt="" className="brand-logo" height={56} preload src={logo} width={56} />
+          <span className="brand-name">{firm.name}</span>
         </Link>
         <div className="header-actions">
-          <Link
-            aria-current={activePage === "Subscribe Now" ? "page" : undefined}
-            className="button button-gold button-small"
-            href="/subscribe-now"
-          >
+          <Link aria-current={current("/subscribe-now")} className="button button-yellow" href="/subscribe-now">
             Subscribe Now
           </Link>
-          <Link
-            aria-current={activePage === "Contact Us" ? "page" : undefined}
-            className="button button-outline button-small"
-            href="/contact-us"
-          >
+          <Link aria-current={current("/contact-us")} className="button button-outline" href="/contact-us">
             Contact Us
           </Link>
         </div>
         <details className="mobile-menu">
-          <summary aria-label="Toggle navigation menu">
+          <summary aria-label="Menu">
             <span />
             <span />
           </summary>
-          <nav aria-label="Mobile navigation">
-            {navigation.map(({ label, href }) => (
-              <Link
-                aria-current={label === activePage ? "page" : undefined}
-                href={href}
-                key={label}
-              >
+          <nav aria-label="Mobile">
+            {[...navigation, ...disclosures].map(({ label, href }) => (
+              <Link aria-current={current(href)} href={href} key={label}>
                 {label}
               </Link>
             ))}
-            <Link
-              aria-current={activePage === "Subscribe Now" ? "page" : undefined}
-              href="/subscribe-now"
-            >
+            <Link className="button button-yellow" href="/subscribe-now">
               Subscribe Now
             </Link>
-            <Link
-              aria-current={activePage === "Contact Us" ? "page" : undefined}
-              href="/contact-us"
-            >
+            <Link className="button button-outline" href="/contact-us">
               Contact Us
             </Link>
-            <Link href="/#regulatory-disclosures">Regulatory Disclosures</Link>
           </nav>
         </details>
       </div>
-      <nav aria-label="Main navigation" className="main-nav">
-        <div className="page-width nav-inner">
+      <nav aria-label="Main" className="main-nav">
+        <div className="wrap main-nav-inner">
           {navigation.map(({ label, href }) => (
-            <Link
-              aria-current={label === activePage ? "page" : undefined}
-              href={href}
-              key={label}
-            >
+            <Link aria-current={current(href)} href={href} key={label}>
               {label}
             </Link>
           ))}
           <details className="disclosure-menu">
-            <summary>
-              Regulatory Disclosures <span aria-hidden="true">⌄</span>
+            <summary data-current={pathname === "/regulatory-disclosures" || undefined}>
+              Regulatory Disclosures
+              <svg aria-hidden="true" viewBox="0 0 12 8">
+                <path d="m1.5 1.5 4.5 4.5 4.5-4.5" />
+              </svg>
             </summary>
-            <div className="disclosure-dropdown">
-              <Link href="/#registration-details">Registration Details</Link>
-              <Link href="/#mitc">MITC</Link>
-              <Link href="/#grievance-redressal">Grievance Redressal</Link>
+            <div>
+              {disclosures.map(({ label, href }) => (
+                <Link href={href} key={label}>
+                  {label}
+                </Link>
+              ))}
             </div>
           </details>
         </div>
