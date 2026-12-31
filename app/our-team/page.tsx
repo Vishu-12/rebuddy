@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/app/components/blocks";
 import { founders } from "@/app/content";
-import image from "../images/arch-niche.jpg";
+import image from "../images/arch-target.jpg";
 
 export const metadata: Metadata = {
   title: "Our Team",

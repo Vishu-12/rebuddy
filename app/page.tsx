@@ -8,17 +8,17 @@ import ContactForm from "@/app/contact-form";
 import { faqs, firm, founders, limitations, reasons } from "@/app/content";
 import InflationCalculator from "@/app/inflation-calculator";
 import balance from "./images/arch-balance.jpg";
-import niche from "./images/arch-niche.jpg";
-import ring from "./images/arch-ring.jpg";
-import stack from "./images/arch-stack.jpg";
-import heroArches from "./images/hero-arches.jpg";
-import marketScene from "./images/market-scene.webp";
+import target from "./images/arch-target.jpg";
+import analysis from "./images/arch-analysis.jpg";
+import coins from "./images/arch-coins.jpg";
+import heroCandles from "./images/hero-candles.jpg";
+import marketPhone from "./images/market-phone.webp";
 
 const whatWeDo = [
   {
     title: "Fee-only adviser",
     text: "We are a SEBI Registered, Fee-Only Investment Adviser.",
-    image: stack,
+    image: coins,
   },
   {
     title: "Clear advice",
@@ -28,12 +28,12 @@ const whatWeDo = [
   {
     title: "Your goals first",
     text: "Every Recommendation Starts with Client’s Goals and Risk Tolerance.",
-    image: niche,
+    image: target,
   },
   {
     title: "Reasons explained",
     text: "We Analyse the Stock/Fund; Client Gets Advice That Is Reasoned and Explained.",
-    image: ring,
+    image: analysis,
   },
 ];
 
@@ -60,7 +60,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Image alt="" className="hero-image" fetchPriority="high" preload sizes="(max-width: 760px) 200vw, 100vw" src={heroArches} />
+        <Image alt="" className="hero-image" fetchPriority="high" preload sizes="(max-width: 760px) 200vw, 100vw" src={heroCandles} />
         <div className="wrap hero-copy">
           <p className="hero-status">SEBI Registered, Fee-Only Investment Adviser</p>
           <h1>Personalised investment advice, built around client’s risk profile</h1>
@@ -137,7 +137,7 @@ export default function Home() {
           <div className="reasons-arch">
             <h2>Why prefer us?</h2>
             <GetStarted />
-            <Image alt="" sizes="(max-width: 1100px) 480px, 440px" src={marketScene} />
+            <Image alt="" sizes="(max-width: 1100px) 480px, 440px" src={marketPhone} />
           </div>
           <ul>
             {reasons.map(({ title, text }, index) => (

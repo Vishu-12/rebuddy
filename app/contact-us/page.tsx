@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GetStarted, PageHero } from "@/app/components/blocks";
 import { firm, whatsappUrl } from "@/app/content";
-import image from "../images/arch-niche.jpg";
+import image from "../images/arch-target.jpg";
 
 export const metadata: Metadata = {
   title: "Contact Us",

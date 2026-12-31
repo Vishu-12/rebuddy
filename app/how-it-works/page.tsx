@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GetStarted, PageHero } from "@/app/components/blocks";
 import { steps } from "@/app/content";
-import image from "../images/arch-stack.jpg";
+import image from "../images/arch-coins.jpg";
 
 export const metadata: Metadata = {
   title: "How it Works",
