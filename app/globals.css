@@ -712,12 +712,11 @@ strong {
   margin-top: 24px;
 }
 
-/* The photo is tinted to the arch's violet, so its top edge fades into it. */
+/* The scene has a transparent wall, so the arch's own violet shows behind it. */
 .reasons-arch img {
   width: 100%;
   height: auto;
   margin-top: auto;
-  mask-image: linear-gradient(transparent, #000 30%);
 }
 
 .reasons ul {
@@ -1478,8 +1477,9 @@ thead th {
   }
 
   .reasons-arch img {
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
+    object-position: bottom;
   }
 
   .registration {

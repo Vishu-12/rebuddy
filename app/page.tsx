@@ -12,7 +12,7 @@ import niche from "./images/arch-niche.jpg";
 import ring from "./images/arch-ring.jpg";
 import stack from "./images/arch-stack.jpg";
 import heroArches from "./images/hero-arches.jpg";
-import marketChart from "./images/market-chart.jpg";
+import marketScene from "./images/market-scene.webp";
 
 const whatWeDo = [
   {
@@ -137,7 +137,7 @@ export default function Home() {
           <div className="reasons-arch">
             <h2>Why prefer us?</h2>
             <GetStarted />
-            <Image alt="" sizes="(max-width: 1100px) 480px, 440px" src={marketChart} />
+            <Image alt="" sizes="(max-width: 1100px) 480px, 440px" src={marketScene} />
           </div>
           <ul>
             {reasons.map(({ title, text }, index) => (
