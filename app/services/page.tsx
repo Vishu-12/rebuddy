@@ -50,7 +50,7 @@ export default function ServicesPage() {
           </div>
           <div>
             <h2>Eligibility</h2>
-            <p>Individuals having any one of:</p>
+            <p>Individuals having:</p>
             <ul className="marked-list">
               {eligibility.map((item) => <li key={item}>{item}</li>)}
             </ul>
@@ -73,7 +73,7 @@ export default function ServicesPage() {
             </p>
             <div className="actions">
               <Link className="button button-yellow" href="/fees">Detailed Fees Structure</Link>
-              <GetStarted className="text-link" />
+              <GetStarted className="button button-outline" />
             </div>
           </div>
         </div>
