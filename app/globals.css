@@ -18,8 +18,8 @@
   --faded-lilac: #b9a3df;
   --beige: #e6dac3;
   --rule-dark: #452585;
-  --display: var(--font-cinzel), Georgia, serif;
-  --sans: var(--font-poppins), Arial, sans-serif;
+  --display: var(--font-outfit), Arial, sans-serif;
+  --sans: var(--font-outfit), Arial, sans-serif;
 
   /* Text colours for the current surface; .dark and .violet change them. */
   --heading: var(--brown);
@@ -29,7 +29,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-outfit);
 }
 
 html {
@@ -1509,8 +1509,8 @@ thead th {
   }
 
   .header-top .brand-logo {
-    width: 50px;
-    height: 50px;
+    width: 64px;
+    height: 64px;
   }
 
   .brand-name {
