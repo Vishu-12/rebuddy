@@ -1212,26 +1212,81 @@ strong {
   margin-top: 40px;
 }
 
-.approaches .line-icon {
-  margin-bottom: 14px;
+/* Light cards: header, text and risk line up across each row. */
+.approaches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
 }
 
-.key-risk {
-  margin-top: 14px;
+.approaches article {
+  --heading: var(--brown);
+  --accent: var(--dark-orange);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 0;
+  background: #fff;
+  color: var(--body);
+}
+
+.approaches header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px 0;
+  background: var(--lavender);
+}
+
+/* The arch stands on the bottom edge of the card's header. */
+.approach-arch {
+  display: grid;
+  width: 76px;
+  height: 92px;
+  flex: none;
+  align-self: end;
+  place-items: center;
+  padding-top: 12px;
+  border-radius: 999px 999px 0 0;
+  background: var(--violet);
+}
+
+.approach-arch .line-icon {
+  stroke: var(--gold);
+}
+
+.approaches h3 {
+  padding-bottom: 24px;
+  font-size: 22px;
+}
+
+.approaches article > p {
+  padding: 26px 28px;
+}
+
+.approaches article > .key-risk {
+  margin-inline: 28px;
+  padding: 20px 0 28px;
+  border-top: 2px solid var(--accent);
 }
 
 .key-risk strong {
-  color: var(--orange);
+  color: var(--copper);
   font-weight: 600;
 }
 
 .other-situations {
-  max-width: 760px;
-  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px 24px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--lift);
 }
 
 .other-situations h3 {
-  margin-bottom: 10px;
+  font-size: 22px;
 }
 
 .steps {
@@ -1552,6 +1607,10 @@ thead th {
     max-width: 460px;
   }
 
+  .approaches {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .inclusions-aside {
     position: static;
   }
@@ -1708,6 +1767,11 @@ thead th {
 
   .overview .arch-image {
     margin-inline: auto;
+  }
+
+  .approaches,
+  .other-situations {
+    grid-template-columns: 1fr;
   }
 
   .statements li {

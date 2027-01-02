@@ -144,11 +144,13 @@ export default function ServicesPage() {
               Investment Portfolio.
             </p>
           </div>
-          <div className="columns-2 ruled-columns approaches">
+          <div className="approaches">
             {approaches.map(({ title, text, risk }, index) => (
               <article key={title}>
-                <LineIcon>{approachIcons[index]}</LineIcon>
-                <h3>{title}</h3>
+                <header>
+                  <span className="approach-arch"><LineIcon>{approachIcons[index]}</LineIcon></span>
+                  <h3>{title}</h3>
+                </header>
                 <p>{text}</p>
                 <p className="key-risk"><strong>Key Risk:</strong> {risk}</p>
               </article>
