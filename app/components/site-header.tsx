@@ -23,6 +23,9 @@ const disclosures = [
   { label: "Grievance Redressal", href: "/regulatory-disclosures#grievance-redressal" },
 ];
 
+const sebiLine = `SEBI Registered Investment Adviser – ${firm.sebi}`;
+const bseLine = `BSE Enlistment Number – ${firm.bse}`;
+
 export default function SiteHeader() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -56,7 +59,10 @@ export default function SiteHeader() {
       <div className="wrap header-top">
         <Link className="brand" href="/">
           <Image alt="" className="brand-logo" height={56} preload src={logo} width={56} />
-          <span className="brand-name">{firm.name}</span>
+          <span>
+            <span className="brand-name">{firm.name}</span>
+            <span className="brand-registration">{sebiLine} | {bseLine}</span>
+          </span>
         </Link>
         <div className="header-actions">
           <Link aria-current={current("/subscribe-now")} className="button button-yellow" href="/subscribe-now">
@@ -86,6 +92,11 @@ export default function SiteHeader() {
           </nav>
         </details>
       </div>
+      {/* Phones show the registration here; wider screens show it beside the logo. */}
+      <p className="registration-strip">
+        <span>{sebiLine}</span>
+        <span>{bseLine}</span>
+      </p>
       <nav aria-label="Main" className="main-nav">
         <div className="wrap main-nav-inner">
           {navigation.map(({ label, href }) => (
