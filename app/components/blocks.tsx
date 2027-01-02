@@ -44,12 +44,18 @@ export function PageHero({
   );
 }
 
-/** Title and text side by side, separated by gold rules. */
-export function RuledList({ items }: { items: Entry[] }) {
+/** Decorative line drawing on a 24 × 24 grid. */
+export function LineIcon({ children }: { children: ReactNode }) {
+  return <svg aria-hidden="true" className="line-icon" viewBox="0 0 24 24">{children}</svg>;
+}
+
+/** Icon, title and text side by side, separated by gold rules. Icons follow the order of the items. */
+export function RuledList({ items, icons }: { items: Entry[]; icons: ReactNode[] }) {
   return (
-    <div className="ruled-list">
-      {items.map(({ title, text }) => (
+    <div className="ruled-list with-icons">
+      {items.map(({ title, text }, index) => (
         <div key={title}>
+          <LineIcon>{icons[index]}</LineIcon>
           <h3>{title}</h3>
           <p>{text}</p>
         </div>

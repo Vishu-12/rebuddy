@@ -423,6 +423,17 @@ strong {
   border-radius: 999px 999px 0 0;
 }
 
+.line-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
 /* Shared layouts */
 
 .split-heading {
@@ -477,6 +488,11 @@ strong {
 
 .ruled-list a {
   overflow-wrap: anywhere;
+}
+
+.ruled-list.with-icons > div {
+  grid-template-columns: 40px 5fr 8fr;
+  column-gap: 28px;
 }
 
 .marked-list {
@@ -995,9 +1011,9 @@ strong {
 
 .fee-band {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 250px 2fr 3fr;
   align-items: center;
-  gap: 32px 80px;
+  gap: 32px 64px;
 }
 
 .fee-band .actions {
@@ -1161,12 +1177,43 @@ strong {
 
 /* Services and process */
 
+/* Services */
+
+.overview {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  align-items: center;
+  gap: 48px 100px;
+}
+
+.statements {
+  margin-top: 28px;
+}
+
 .statements li {
+  display: flex;
+  align-items: center;
+  gap: 24px;
   padding-block: 24px;
   border-top: 1.5px solid var(--beige);
   color: var(--brown);
   font-size: clamp(19px, 1.7vw, 23px);
   line-height: 1.5;
+}
+
+/* The image stays beside the long list while it scrolls. */
+.inclusions-aside {
+  position: sticky;
+  top: 170px;
+}
+
+.inclusions-aside .arch-image {
+  max-width: 300px;
+  margin-top: 40px;
+}
+
+.approaches .line-icon {
+  margin-bottom: 14px;
 }
 
 .key-risk {
@@ -1505,6 +1552,27 @@ thead th {
     max-width: 460px;
   }
 
+  .inclusions-aside {
+    position: static;
+  }
+
+  .inclusions-aside .arch-image {
+    display: none;
+  }
+
+  .overview {
+    grid-template-columns: 1fr 260px;
+    column-gap: 48px;
+  }
+
+  .fee-band {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .fee-band .arch-image {
+    grid-row: span 2;
+  }
+
   .reasons {
     grid-template-columns: 1fr 1fr;
   }
@@ -1627,6 +1695,39 @@ thead th {
   .charter,
   .grievance {
     grid-template-columns: 1fr;
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+  }
+
+  .overview .arch-image,
+  .fee-band .arch-image {
+    width: 220px;
+  }
+
+  .overview .arch-image {
+    margin-inline: auto;
+  }
+
+  .statements li {
+    gap: 18px;
+  }
+
+  /* Icon beside the title, text across the full width below. */
+  .ruled-list.with-icons > div {
+    grid-template-columns: 32px 1fr;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .ruled-list.with-icons .line-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ruled-list.with-icons p {
+    grid-column: 1 / -1;
   }
 
   .arch-grid {
