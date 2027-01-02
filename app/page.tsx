@@ -1,11 +1,10 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { GetStarted } from "@/app/components/blocks";
-import { ComplaintTable, InvestorCharter, RegulatoryDisclosures } from "@/app/components/compliance";
+import { ComplaintTable, RegulatoryDisclosures } from "@/app/components/compliance";
 import PrincipleList from "@/app/components/principle-list";
 import ContactForm from "@/app/contact-form";
-import { firm, limitations, reasons } from "@/app/content";
+import { limitations, reasons } from "@/app/content";
 import InflationCalculator from "@/app/inflation-calculator";
 import balance from "./images/arch-balance.jpg";
 import target from "./images/arch-target.jpg";
@@ -45,9 +44,6 @@ const reasonIcons = [
   <><path d="m6 18 12-12" /><circle cx="7.5" cy="7.5" r="3" /><circle cx="16.5" cy="16.5" r="3" /></>,
   <><path d="M14 3H5v18h14V8zM14 3v5h5" /><path d="M8.5 12h7M8.5 16.5c1.5-2 2.5-2 3 0s1.5 1 3.5-.5" /></>,
 ];
-
-const promise =
-  "You pay us a fee, and nobody else pays us anything. No commission, no product to push, no promise of returns.";
 
 export default function Home() {
   return (
@@ -97,16 +93,6 @@ export default function Home() {
         <div className="wrap"><GetStarted /></div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <p className="promise">
-            {promise.split(" ").map((word, index) => (
-              <span key={index} style={{ "--word": index } as CSSProperties}>{word} </span>
-            ))}
-          </p>
-        </div>
-      </section>
-
       <section className="section lavender">
         <div className="wrap">
           <h2>Where we lag?</h2>
@@ -150,11 +136,6 @@ export default function Home() {
               Leave your details and we will call you to arrange a time. Please don’t send
               PAN, bank or login details here.
             </p>
-            <address>
-              <a href={firm.phoneHref}>{firm.phone}</a>
-              <a href={`mailto:${firm.email}`}>{firm.email}</a>
-              <span>{firm.address}</span>
-            </address>
           </div>
           <ContactForm />
         </div>
@@ -162,7 +143,6 @@ export default function Home() {
 
       <div className="section">
         <div className="wrap compliance">
-          <InvestorCharter />
           <ComplaintTable />
           <RegulatoryDisclosures />
         </div>
