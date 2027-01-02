@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaqList, GetStarted } from "@/app/components/blocks";
+import { GetStarted } from "@/app/components/blocks";
 import { ComplaintTable, InvestorCharter, RegulatoryDisclosures } from "@/app/components/compliance";
 import PrincipleList from "@/app/components/principle-list";
 import ContactForm from "@/app/contact-form";
-import { faqs, firm, founders, limitations, reasons } from "@/app/content";
+import { firm, limitations, reasons } from "@/app/content";
 import InflationCalculator from "@/app/inflation-calculator";
 import balance from "./images/arch-balance.jpg";
 import target from "./images/arch-target.jpg";
@@ -26,7 +26,7 @@ const whatWeDo = [
     image: balance,
   },
   {
-    title: "Your goals first",
+    title: "Client goals first",
     text: "Every Recommendation Starts with Client’s Goals and Risk Tolerance.",
     image: target,
   },
@@ -49,13 +49,6 @@ const reasonIcons = [
 const promise =
   "You pay us a fee, and nobody else pays us anything. No commission, no product to push, no promise of returns.";
 
-const homeFaqs = [
-  "What Returns can be Expected?",
-  "Is it a Trading Service?",
-  "Is there a Free Trial or Free Stock Recommendation?",
-  "Does the Client Transfer Investible Funds to the Bank Account of HC Jain Equity Advisory?",
-].flatMap((question) => faqs.filter(({ title }) => title === question));
-
 export default function Home() {
   return (
     <>
@@ -69,8 +62,24 @@ export default function Home() {
           </p>
           <div className="actions">
             <Link className="button button-yellow" href="/services">Explore Advisory Service</Link>
-            <GetStarted className="text-link" />
+            <GetStarted className="button button-outline" />
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <h2>What we do?</h2>
+          <div className="arch-grid">
+            {whatWeDo.map(({ title, text, image }) => (
+              <article key={title}>
+                <Image alt="" className="arch-image" sizes="(max-width: 760px) 45vw, 290px" src={image} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <Link className="button button-purple" href="/services">Explore Advisory Service</Link>
         </div>
       </section>
 
@@ -90,32 +99,12 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap">
-          <h2>What we do?</h2>
-          <div className="arch-grid">
-            {whatWeDo.map(({ title, text, image }) => (
-              <article key={title}>
-                <Image alt="" className="arch-image" sizes="(max-width: 760px) 45vw, 290px" src={image} />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-          <Link className="button button-purple" href="/services">Explore Advisory Service</Link>
-        </div>
-      </section>
-
-      <section className="section lavender">
-        <div className="wrap">
           <p className="promise">
             {promise.split(" ").map((word, index) => (
               <span key={index} style={{ "--word": index } as CSSProperties}>{word} </span>
             ))}
           </p>
         </div>
-      </section>
-
-      <section className="section dark">
-        <div className="wrap"><InflationCalculator /></div>
       </section>
 
       <section className="section lavender">
@@ -154,72 +143,6 @@ export default function Home() {
       </section>
 
       <section className="section violet">
-        <div className="wrap team-layout">
-          <div aria-hidden="true" className="portraits">
-            {founders.map(({ initials }) => <span key={initials}>{initials}</span>)}
-          </div>
-          <div>
-            <h2>You always know<br />who is advising you</h2>
-            <p>
-              Rajat Jain &amp; Niraj Jain lead the HC Jain Equity Advisory team. Together,
-              the Founders bring 8+ Years of hands-on Personal Investing and Trading
-              experience.
-            </p>
-            <div className="team-facts">
-              {founders.map(({ name, qualifications, specialisation }) => (
-                <div key={name}>
-                  <h3>{name}</h3>
-                  <dl>
-                    <dt>Qualifications</dt>
-                    <dd>{qualifications}</dd>
-                    <dt>Specialisation</dt>
-                    <dd>{specialisation}</dd>
-                  </dl>
-                </div>
-              ))}
-            </div>
-            <Link className="text-link" href="/our-team">Meet the Founders</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="split-heading">
-            <h2>One clear fee, agreed<br />before we begin</h2>
-            <p>
-              There are no hidden charges or commissions. Also, there is no Profit/Loss
-              sharing.
-            </p>
-          </div>
-          <div className="fee-cards">
-            <article className="dark">
-              <h3>Assets under advice</h3>
-              <p className="fee-figure">2% per year</p>
-              <p>Of the Assets on which the Client seeks Advice, plus applicable taxes.</p>
-              <Link className="button button-yellow" href="/subscribe-now">Subscribe Now</Link>
-            </article>
-            <article>
-              <h3>Minimum to begin</h3>
-              <p className="fee-figure">₹18 lakhs</p>
-              <p>Free investible corpus, existing portfolio, or the two together.</p>
-              <Link className="button button-purple" href="/fees">Detailed Fees Structure</Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="section lavender">
-        <div className="wrap aside-layout">
-          <div>
-            <h2>Questions<br />people ask first</h2>
-            <Link className="document-link" href="/services#faqs">Read all the FAQs</Link>
-          </div>
-          <FaqList items={homeFaqs} openFirst />
-        </div>
-      </section>
-
-      <section className="section violet">
         <div className="wrap contact-layout">
           <div>
             <h2>Begin with a private conversation</h2>
@@ -244,6 +167,10 @@ export default function Home() {
           <RegulatoryDisclosures />
         </div>
       </div>
+
+      <section className="section violet">
+        <div className="wrap"><InflationCalculator /></div>
+      </section>
     </>
   );
 }
