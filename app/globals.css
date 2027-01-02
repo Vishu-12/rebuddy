@@ -583,6 +583,10 @@ strong {
 }
 
 @media (min-width: 901px) {
+  .principle-title {
+    display: none;
+  }
+
   .principles {
     display: grid;
     grid-template-columns: 5fr 7fr;
@@ -623,25 +627,43 @@ strong {
 
 @media (max-width: 900px) {
   .principles {
+    display: grid;
+    gap: 16px;
     margin-block: 40px;
   }
 
+  /* Icon and title share the first row; the text runs full width below. */
+  .principle {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 20px;
+    border: 1px solid var(--lift);
+    background: var(--violet);
+  }
+
   .principle button {
-    padding: 18px 20px;
-    font-size: 18px;
+    display: none;
+  }
+
+  .principle h3 {
+    grid-area: 1 / 2;
+    color: var(--gold);
+    font: 500 19px / 1.35 var(--display);
   }
 
   .principle-text {
-    display: none;
-    padding: 4px 20px 28px;
-  }
-
-  .principle[data-open] .principle-text {
-    display: block;
+    display: contents;
   }
 
   .principle-icon {
-    display: none;
+    width: 48px;
+    grid-area: 1 / 1;
+  }
+
+  .principle-text p {
+    grid-column: 1 / -1;
   }
 }
 

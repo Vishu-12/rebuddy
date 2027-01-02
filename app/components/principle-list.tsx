@@ -15,7 +15,7 @@ const icons = [
 ];
 
 // Wide screens: a list of titles on the left, joined to the open text on the right.
-// Small screens: the same markup reads as an accordion.
+// Small screens: every principle is an open card, so a plain title replaces the button.
 export default function PrincipleList() {
   const [open, setOpen] = useState(0);
 
@@ -34,6 +34,7 @@ export default function PrincipleList() {
             >
               {title}
             </button>
+            <span className="principle-title">{title}</span>
           </h3>
           <div
             aria-labelledby={`principle-title-${index}`}
