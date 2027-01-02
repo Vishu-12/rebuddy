@@ -422,10 +422,6 @@ export const founders = [
       "Investment Adviser",
     ],
     specialisation: "IPOs, Turnaround Strategy, Fundamental Investing, Futuristic Themes",
-    past: [
-      "Educator for Strategic Management, Business Laws, Financial Management, Cost Accounting, Information Technology for 10+ Years.",
-      "Worked with Aldine CA, Allen Ace and Unacademy.",
-    ],
   },
   {
     name: "Niraj Jain",
@@ -442,9 +438,5 @@ export const founders = [
       "Investment Adviser",
     ],
     specialisation: "Technical Analysis, Stable & Growth Businesses, ETF & Mutual Fund Investing",
-    past: [
-      "Educator for Financial Reporting, Accounting, Financial Management, Economics, Business Management for 15+ Years.",
-      "Worked with Allen Ace and Unacademy.",
-    ],
   },
 ];

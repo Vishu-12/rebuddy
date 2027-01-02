@@ -104,7 +104,7 @@ export default function FeesPage() {
             <div>
               <dt>Minimum AUA for Advisory Service</dt>
               <dd>
-                <p>Individuals having any one of:</p>
+                <p>Individuals having:</p>
                 <ul className="marked-list">
                   {eligibility.map((item) => <li key={item}>{item}</li>)}
                 </ul>

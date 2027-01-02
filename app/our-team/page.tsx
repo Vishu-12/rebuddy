@@ -32,8 +32,6 @@ export default function OurTeamPage() {
                 <dd><ul>{founder.work.map((item) => <li key={item}>{item}</li>)}</ul></dd>
                 <dt>Specialisation</dt>
                 <dd>{founder.specialisation}</dd>
-                <dt>Past Experience/Work</dt>
-                <dd><ul>{founder.past.map((item) => <li key={item}>{item}</li>)}</ul></dd>
               </dl>
             </article>
           ))}
