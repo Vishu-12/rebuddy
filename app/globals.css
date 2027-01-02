@@ -1587,14 +1587,17 @@ thead th {
 
   .hero {
     height: auto;
-    padding-bottom: 330px;
+    padding-bottom: 62%;
   }
 
+  /* Shows the four tallest candles whole: this width puts the left edge of the
+     screen in the gap between two blocks, whatever the screen size. */
   .hero-image {
-    top: auto;
-    height: 380px;
-    mask-image: linear-gradient(transparent, #000 90px);
-    object-position: 90% bottom;
+    inset: auto 0 0 auto;
+    width: 188%;
+    max-width: none;
+    height: auto;
+    mask-image: linear-gradient(transparent, #000 35%);
   }
 
   .page-hero-inner {
