@@ -85,15 +85,15 @@ export const reasons: Entry[] = [
   },
   {
     title:
-      "Simple Fee Structure",
-    text:
-      "We charge a Fee based on the Assets on which the Client seeks our Investment Advice. Our Fee is 2% per annum. There are no hidden charges or commissions. Also, there is no Profit/Loss sharing.",
-  },
-  {
-    title:
       "Clear Records and Clear Terms",
     text:
       "Client receives a Written Agreement, including all the Terms & Conditions. This needs to be Signed compulsorily before any Investment Advice is given or any Fee is charged.",
+  },
+  {
+    title:
+      "Simple Fee Structure",
+    text:
+      "We charge a Fee based on the Assets on which the Client seeks our Investment Advice. Our Fee is 2% per annum. There are no hidden charges or commissions. Also, there is no Profit/Loss sharing.",
   },
 ];
 

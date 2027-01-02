@@ -36,12 +36,12 @@ const whatWeDo = [
   },
 ];
 
-// One icon per reason, in the same order as the content.
+// The fee is the last reason and has its own panel; the others get an icon each, in order.
+const feeReason = reasons[reasons.length - 1];
 const reasonIcons = [
   <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
   <><path d="M4 7h8M18 7h2M4 17h2M12 17h8" /><circle cx="15" cy="7" r="3" /><circle cx="9" cy="17" r="3" /></>,
   <><circle cx="12" cy="7.5" r="4" /><path d="M4 21v-1a8 8 0 0 1 16 0v1" /></>,
-  <><path d="m6 18 12-12" /><circle cx="7.5" cy="7.5" r="3" /><circle cx="16.5" cy="16.5" r="3" /></>,
   <><path d="M14 3H5v18h14V8zM14 3v5h5" /><path d="M8.5 12h7M8.5 16.5c1.5-2 2.5-2 3 0s1.5 1 3.5-.5" /></>,
 ];
 
@@ -108,23 +108,28 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="wrap reasons">
-          <div className="reasons-arch">
-            <h2>Why prefer us?</h2>
-            <GetStarted />
-            <Image alt="" sizes="(max-width: 1100px) 480px, 440px" src={marketPhone} />
-          </div>
-          <ul>
-            {reasons.map(({ title, text }, index) => (
-              <li key={title}>
+        <div className="wrap">
+          <h2>Why prefer us?</h2>
+          <div className="reasons">
+            <div className="reasons-arch">
+              <Image alt="" sizes="(max-width: 760px) 300px, 380px" src={marketPhone} />
+            </div>
+            {reasons.slice(0, -1).map(({ title, text }, index) => (
+              <article key={title}>
                 <svg aria-hidden="true" viewBox="0 0 24 24">{reasonIcons[index]}</svg>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </li>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
             ))}
-          </ul>
+            <article className="reasons-fee dark">
+              <p aria-hidden="true" className="fee-figure">2% <span>per annum</span></p>
+              <div>
+                <h3>{feeReason.title}</h3>
+                <p>{feeReason.text}</p>
+              </div>
+              <GetStarted />
+            </article>
+          </div>
         </div>
       </section>
 

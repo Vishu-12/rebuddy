@@ -724,67 +724,68 @@ strong {
   to { color: var(--brown); }
 }
 
-/* Why prefer us: one arch as tall as the list beside it. */
+/* Why prefer us: the phone scene between the reasons, standing on the fee. */
 
 .reasons {
   display: grid;
-  grid-template-columns: 440px 1fr;
-  gap: 48px 88px;
+  grid-template-columns: 1fr 380px 1fr;
+  column-gap: 64px;
+  margin-top: 40px;
 }
 
 .reasons-arch {
-  --heading: var(--gold);
   display: flex;
   overflow: hidden;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 150px;
+  grid-area: 1 / 2 / 3 / 3;
+  align-items: end;
   border-radius: 999px 999px 0 0;
   background: var(--violet);
-  text-align: center;
-}
-
-.reasons-arch .button {
-  margin-top: 24px;
 }
 
 /* The scene has a transparent wall, so the arch's own violet shows behind it. */
 .reasons-arch img {
   width: 100%;
   height: auto;
-  margin-top: auto;
 }
 
-.reasons ul {
-  align-self: center;
+.reasons article:not(.reasons-fee) {
+  padding-block: 28px;
 }
 
-.reasons li {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 28px;
-  padding-block: 30px;
-}
-
-.reasons li + li {
-  border-top: 1px solid var(--beige);
-}
-
-.reasons li svg {
-  width: 64px;
-  height: 80px;
-  padding: 24px 17px 14px;
-  border-radius: 999px 999px 0 0;
-  background: var(--lavender);
+.reasons svg {
+  width: 40px;
+  height: 40px;
+  margin: 0 0 16px -5px; /* lines the drawing up with the text */
   fill: none;
   stroke: var(--accent);
   stroke-linejoin: round;
-  stroke-width: 1.5;
+  stroke-width: 1.4;
 }
 
 .reasons h3 {
   margin-bottom: 8px;
   font-size: 22px;
+}
+
+.reasons-fee {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px 56px;
+  padding: 40px 48px;
+}
+
+.reasons-fee .fee-figure {
+  font-size: 72px;
+  line-height: 1;
+}
+
+.reasons-fee .fee-figure span {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  letter-spacing: 0;
 }
 
 /* Calculator */
@@ -1493,7 +1494,6 @@ thead th {
     margin-top: 16px;
   }
 
-  .reasons,
   .aside-layout,
   .team-layout,
   .contact-layout,
@@ -1505,17 +1505,24 @@ thead th {
     max-width: 460px;
   }
 
-  .reasons-arch {
-    width: 100%;
-    max-width: 480px;
-    margin-inline: auto;
-    padding-top: 120px;
+  .reasons {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .reasons-arch img {
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    object-position: bottom;
+  .reasons-arch {
+    width: min(100%, 380px);
+    grid-area: auto / 1 / auto / -1;
+    justify-self: center;
+  }
+
+  .reasons-fee {
+    grid-template-columns: auto 1fr;
+    margin-top: 28px;
+  }
+
+  .reasons-fee .button {
+    grid-column: 2;
+    justify-self: start;
   }
 
   .registration {
@@ -1643,20 +1650,34 @@ thead th {
     padding: 32px 24px;
   }
 
-  .reasons li {
-    grid-template-columns: 48px 1fr;
-    gap: 18px;
-    padding-block: 24px;
+  .reasons,
+  .reasons-fee {
+    grid-template-columns: 1fr;
   }
 
-  .reasons li svg {
-    width: 48px;
-    height: 60px;
-    padding: 18px 12px 10px;
+  .reasons-arch {
+    width: min(100%, 300px);
+    margin-bottom: 12px;
+  }
+
+  .reasons article:not(.reasons-fee) {
+    padding-block: 20px;
+  }
+
+  .reasons svg {
+    margin-bottom: 10px;
   }
 
   .reasons h3 {
-    font-size: 19px;
+    font-size: 20px;
+  }
+
+  .reasons-fee {
+    padding: 32px 24px;
+  }
+
+  .reasons-fee .button {
+    grid-column: auto;
   }
 
   .steps li {
